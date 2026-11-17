@@ -17,25 +17,7 @@
   function isPlat(d) { return Orbis.can('platform.read', d.session.role); }
 
   /* ---------- dashboard ---------- */
-  S.platform = function (d) {
-    if (!isPlat(d)) return denied();
-    var k = P.dashboard(d);
-    var inc = P.INCIDENTS.map(function (i) { return '<li>' + esc(i.title) + ' ' + Orbis.chip(i.status === 'RESOLVED' ? 'ACTIVE' : 'PENDING', i.status) + '</li>'; }).join('');
-    var health = P.HEALTH.map(function (h) { return '<li>' + esc(h.name) + ' ' + Orbis.chip(h.status === 'OK' ? 'ACTIVE' : 'PENDING', h.status) + '</li>'; }).join('');
-    var flags = d.platform.flags.map(function (f) {
-      return '<li>' + esc(f.name) + ' ' + Orbis.chip(f.on ? 'ACTIVE' : 'OFFLINE', f.on ? 'ON' : 'OFF') + ' ' +
-        Orbis.btn('Toggle', 'platformFlag', [f.id], { disabled: !Orbis.can('platform.tenant', d.session.role) }) + '</li>';
-    }).join('');
-    var ann = Orbis.can('platform.tenant', d.session.role) ?
-      '<div id="ann-form"><div class="fld"><label for="ann-t">Judul</label><input id="ann-t" name="title"></div><div class="fld"><label for="ann-b">Isi</label><textarea id="ann-b" name="body" rows="2"></textarea></div>' +
-      Orbis.btn('Simpan draft', 'platformAnnounce', null, { kind: 'primary' }) + '</div>' : '<p class="fine">Hanya platform admin yang dapat membuat pengumuman.</p>';
-    var drafts = (d.platform.announcements || []).map(function (a) { return '<li>' + esc(a.title) + ' ' + Orbis.chip('DRAFT') + '</li>'; }).join('');
-    return Orbis.pageHead('Dashboard Platform', 'Ringkasan lintas tenant', actorSwitch(d)) +
-      '<div class="grid stats">' + Orbis.stat('MRR', Orbis.idr(k.mrr), 'Tenant ACTIVE saja; trial = 0') + Orbis.stat('Invoice lunas', String(k.paidInvoices)) +
-      Orbis.stat('Antrean sinkron', String(k.pendingSync), k.conflicts + ' konflik') + Orbis.stat('Permintaan terbuka', String(k.openRequests)) + Orbis.stat('Grant aktif', String(k.activeGrants)) + '</div>' +
-      '<div class="grid cols2">' + Orbis.card('Kesehatan sistem', '<ul class="list">' + health + '</ul>') + Orbis.card('Insiden', '<ul class="list">' + inc + '</ul>') +
-      Orbis.card('Feature flag', '<ul class="list">' + flags + '</ul>') + Orbis.card('Pengumuman (draft)', ann + '<ul class="list">' + drafts + '</ul>') + '</div>';
-  };
+  /* dashboard (S.platform) lives in screens/x-platform.js */
   A.platformFlag = function (id) { P.toggleFlag(id); Orbis.toast('Flag diubah'); };
   A.platformAnnounce = function () { P.saveAnnouncement(Orbis.readForm('#ann-form')); Orbis.toast('Draft tersimpan'); };
   A.platformSetActor = function (a) { P.setActor(a); Orbis.toast('Aktor demo: ' + a); };

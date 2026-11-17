@@ -16,10 +16,6 @@
   P.MODULES = ['pos', 'storefront', 'delivery', 'inbox', 'ai'];
   P.QUOTAS = ['outlets', 'staff', 'registers', 'ai'];
   P.GRANT_MIN = 15; P.GRANT_MAX = 240;
-  P.INCIDENTS = [
-    { id: 'inc1', title: 'Latensi webhook WhatsApp meningkat', severity: 'MINOR', status: 'MONITORING' },
-    { id: 'inc2', title: 'Sinkronisasi pembayaran QRIS tertunda 4 menit', severity: 'RESOLVED', status: 'RESOLVED' }
-  ];
   P.HEALTH = [
     { name: 'API', status: 'OK' }, { name: 'Database', status: 'OK' }, { name: 'Antrean job', status: 'OK' }, { name: 'Webhook kanal', status: 'DEGRADED' }
   ];
