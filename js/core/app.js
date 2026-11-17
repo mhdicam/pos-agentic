@@ -30,7 +30,7 @@
   function navHtml(role) {
     return Orbis.navFor(role).map(function (grp) {
       return '<div class="nav-g"><div class="nav-t">' + esc(grp.title) + '</div>' + grp.items.map(function (i) {
-        return '<a href="#/' + esc(i[0]) + '" class="nav-i' + (state.route === i[0] ? ' on' : '') + '" data-act="go" data-args="' + esc(JSON.stringify([i[0]])) + '"' + (state.route === i[0] ? ' aria-current="page"' : '') + ' title="' + esc(i[1]) + '">' + Orbis.icon(i[2]) + '<span>' + esc(i[1]) + '</span></a>';
+        return '<a href="#/' + esc(i[0]) + '" class="nav-i' + (state.route === i[0] ? ' on' : '') + '" data-act="go" data-args="' + esc(JSON.stringify([i[0]])) + '"' + (state.route === i[0] ? ' aria-current="page"' : '') + ' title="' + esc(i[1]) + '">' + '<i class="nav-ic">' + Orbis.icon(Orbis.routeIcon(i[0], i[2]), 17) + '</i><span>' + esc(i[1]) + '</span></a>';
       }).join('') + '</div>';
     }).join('');
   }
@@ -69,9 +69,12 @@
     var d = Orbis.db(), root = document.getElementById('app'), s = d.session;
     if (s.view === 'landing') { root.innerHTML = Orbis.landing(d); return; }
     if (!state.route) state.route = Orbis.firstRoute(s.role);
+    var enterKey = s.role + '|' + state.route + '|' + (s.outlet || ''), enter = enterKey !== state.lastEnter;   // animate only on navigation, not on every re-render
+    state.lastEnter = enterKey;
+    var mainCls = enter ? ' enter' : '';
     if (s.role === 'customer') {
       var fn0 = Orbis.screens[state.route] || Orbis.screens.store;
-      root.innerHTML = topbar(d) + '<main id="main" tabindex="-1" class="main solo">' + safe(fn0, d) + '</main>';
+      root.innerHTML = topbar(d) + '<main id="main" tabindex="-1" class="main solo' + mainCls + '">' + safe(fn0, d) + '</main>';
       return;
     }
     if (!Orbis.routeAllowed(s.role, state.route)) state.route = Orbis.firstRoute(s.role);
@@ -81,7 +84,7 @@
     if (fn && fn.fullscreen) { root.innerHTML = '<main id="main" tabindex="-1" class="fs">' + body + '</main>'; return; }
     root.innerHTML = topbar(d) +
       '<div class="shell' + (Orbis._navOpen ? ' nav-open' : '') + (sideMini() ? ' side-mini' : '') + '"><nav class="side" aria-label="Navigasi utama">' + sidebar(d) + '</nav><div class="scrim" data-act="toggleNav"></div>' +
-      '<main id="main" tabindex="-1" class="main">' + body + '</main></div>';
+      '<main id="main" tabindex="-1" class="main' + mainCls + '">' + body + '</main></div>';
   }
   function safe(fn, d) {
     try { return fn(d, Orbis.session(d)); }

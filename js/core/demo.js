@@ -159,13 +159,20 @@
             stats.deliveries++;
             var dl = Orbis.mine(Orbis.db(), 'deliveries').filter(function (x) { return x.orderId === o.id; })[0];
             if (recent) return;                                     // today's deliveries wait for dispatch
+            /* live scenarios so Dispatcher/Courier demos are never empty: day 2 = unassigned queue, day 1 = in-flight, day 3 = pending offer, both for Joko (c1) */
+            var live = day === 2 && j === 0 ? 'queue' : day === 1 && j === 0 ? 'route' : day === 3 && j === 0 ? 'offer' : '';
+            if (live === 'queue') return;
+            if (live) cour = 'c1';
             as('dispatcher', 'Wawan (Dispatcher)', ol2);
             DV.assign(dl.id, cour, dl.version);
+            if (live === 'offer') return;
             as('courier', cour === 'c1' ? 'Joko (Kurir)' : 'Tika (Kurir)', ol2, cour);
             var v = function () { return DV.get(Orbis.db(), dl.id).version; };
             DV.accept(dl.id, v());
             DV.pickup(dl.id, { items: true, packaging: true, label: true, address: true }, v());
-            DV.start(dl.id, v()); DV.arrive(dl.id, v());
+            DV.start(dl.id, v());
+            if (live === 'route') return;
+            DV.arrive(dl.id, v());
             DV.pod(dl.id, { receiver: sp.customer.name, method: n % 2 ? 'otp' : 'signature', otp: DV.DEMO_OTP, signature: sp.customer.name, codAmount: cod ? o.total : undefined }, v());
             if (cod && day > 1) {
               DV.submitRemittance(dl.id, o.total);

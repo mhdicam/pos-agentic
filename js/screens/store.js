@@ -47,7 +47,7 @@
         Orbis.btn('Kembali', 'storeStep', ['shop']) + Orbis.btn('Kirim pesanan', 'storeSubmit', null, { kind: 'primary', disabled: !lines.length }));
       return out + '</div>';
     }
-    out += Orbis.renderStorePage(view.page, view.products, view.tenant.name, { cart: true });
+    out += Orbis.renderStorePage(view.page, view.products, view.tenant.name, { cart: true, tenantId: view.tenant.id, cat: ui.cat });
     out += Orbis.card('Keranjang', cart + (lines.length ? Orbis.btn('Lanjut checkout', 'storeStep', ['checkout'], { kind: 'primary' }) : ''));
     return out + '</div>';
   };
@@ -68,7 +68,8 @@
 
   var A = Orbis.actions;
   function keepForm() { if (document.getElementById('st-form')) ui.form = Orbis.readForm('#st-form'); }
-  A.storeTenant = function (id) { ui.tenant = id; ui.cart = {}; ui.step = 'shop'; Orbis.render(); };
+  A.storeCat = function (c) { ui.cat = c; Orbis.render(); };
+  A.storeTenant = function (id) { ui.tenant = id; ui.cat = 'Semua'; ui.cart = {}; ui.step = 'shop'; Orbis.render(); };
   A.storeAdd = function (sku) { ui.cart[sku] = (ui.cart[sku] || 0) + 1; Orbis.render(); };
   A.storeDec = function (sku) { ui.cart[sku] = Math.max(0, (ui.cart[sku] || 0) - 1); Orbis.render(); };
   A.storeStep = function (s) { keepForm(); ui.step = s; Orbis.go('store'); };

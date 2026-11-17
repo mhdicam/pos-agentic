@@ -12,6 +12,7 @@
 @import "./x-settings.css";
 @import "./x-register.css";
 @import "./x-owner.css";
+@import "./x-storefront.css";
 
 /* ---------- shadcn tokens (light) ---------- */
 :root {
@@ -103,16 +104,18 @@
 @layer components {
   /* ---------- shell ---------- */
   .top {
-    @apply sticky top-0 z-30 flex items-center gap-3 border-b bg-card/90 px-4 backdrop-blur;
+    @apply sticky top-0 z-30 flex items-center gap-3 border-b px-4 backdrop-blur-xl;
+    background: oklch(1 0 0 / .78); box-shadow: 0 1px 0 oklch(1 0 0 / .6) inset;
     height: var(--top);
   }
   .top-sp { @apply flex-1; }
-  .brand { @apply flex items-center gap-2 font-semibold text-foreground; }
+  .brand { @apply flex items-center gap-2 font-semibold text-foreground; letter-spacing: -0.03em; font-size: 1.0625rem; }
   .brand svg { @apply text-primary; }
   .brand.big { @apply mb-6 text-xl; }
-  .sel { @apply flex items-center gap-2 text-xs font-medium text-muted-foreground; }
+  .sel { @apply flex items-center gap-2 text-[11px] font-medium text-muted-foreground; }
+  .sel > span { @apply uppercase; letter-spacing: .08em; font-size: 10px; }
   .sel select, .fld select {
-    @apply h-9 rounded-md border border-input bg-card pl-3 pr-8 text-sm text-foreground shadow-xs transition-[color,box-shadow];
+    @apply h-9 rounded-lg border bg-card pl-3 pr-8 text-[13px] font-medium text-foreground shadow-xs transition-[color,box-shadow,border-color];
     appearance: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right 0.5rem center;
@@ -122,31 +125,39 @@
 
   .shell { display: grid; grid-template-columns: var(--side) minmax(0, 1fr); min-height: calc(100vh - var(--top)); }
   .side {
-    @apply sticky overflow-auto border-r bg-card px-3 py-4;
+    @apply sticky overflow-auto border-r px-3 py-5;
     top: var(--top); height: calc(100vh - var(--top));
+    background: linear-gradient(180deg, var(--card), oklch(0.985 0.004 255));
+    scrollbar-width: thin; scrollbar-color: oklch(0.18 0.03 265 / .15) transparent;
   }
-  .nav-g + .nav-g { @apply mt-4; }
-  .nav-t { @apply mb-1 px-2 text-[11px] font-medium tracking-widest text-muted-foreground uppercase; }
+  .nav-g + .nav-g { @apply mt-6; }
+  .nav-t { @apply mb-1.5 px-2.5 text-[10.5px] font-semibold text-muted-foreground/80 uppercase; letter-spacing: .12em; }
   .nav-i {
-    @apply flex h-9 items-center gap-2.5 rounded-md px-2 text-sm font-medium text-foreground/80 no-underline transition-colors;
+    @apply relative flex h-10 items-center gap-3 rounded-lg px-1.5 text-[13.5px] font-medium text-foreground/70 no-underline;
+    letter-spacing: -0.01em; transition: color .2s var(--ease-out), background-color .2s var(--ease-out);
   }
-  .nav-i svg { @apply size-4 shrink-0 text-muted-foreground; }
-  .nav-i:hover { @apply bg-muted text-foreground; }
-  .nav-i.on { @apply bg-accent text-accent-foreground; }
-  .nav-i.on svg { @apply text-accent-foreground; }
+  .nav-ic {
+    @apply inline-flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground;
+    background: oklch(0.18 0.03 265 / .045);
+    transition: background-color .25s var(--ease-out), color .25s var(--ease-out), transform .35s var(--ease-spring), box-shadow .25s var(--ease-out);
+  }
+  .nav-i:hover { @apply text-foreground; background: oklch(0.18 0.03 265 / .035); }
+  .nav-i:hover .nav-ic { @apply text-foreground; transform: scale(1.06); background: oklch(0.18 0.03 265 / .08); }
+  .nav-i.on { @apply text-foreground font-semibold; background: oklch(0.546 0.215 262.9 / .07); }
+  .nav-i.on .nav-ic { @apply text-primary-foreground bg-primary; box-shadow: 0 4px 10px -2px oklch(0.546 0.215 262.9 / .45), inset 0 1px 0 oklch(1 0 0 / .25); }
+  .nav-i.on::before { content: ""; position: absolute; left: -12px; top: 9px; bottom: 9px; width: 3px; border-radius: 0 3px 3px 0; background: var(--primary); }
+  .nav-i:focus-visible { @apply outline-none ring-[3px] ring-ring/40; }
   .main { @apply w-full max-w-7xl min-w-0 px-6 pt-6 pb-16; }
   .main.solo { @apply mx-auto; }
   .main:focus { outline: none; }
-  .main > * { animation: rise .6s var(--ease-out) backwards; }
-  .main > :nth-child(2) { animation-delay: 60ms; }
-  .main > :nth-child(3) { animation-delay: 120ms; }
-  .main > :nth-child(4) { animation-delay: 180ms; }
-  .main > :nth-child(n+5) { animation-delay: 240ms; }
+  .main.enter > * { animation: rise .28s var(--ease-out) backwards; }
+  .main.enter > :nth-child(2) { animation-delay: 30ms; }
+  .main.enter > :nth-child(n+3) { animation-delay: 60ms; }
   .scrim, .only-m { display: none; }
 
   /* ---------- page head ---------- */
-  .ph { @apply mb-6 flex flex-wrap items-start justify-between gap-3; }
-  .ph p { @apply mt-1 max-w-2xl text-muted-foreground; }
+  .ph { @apply mb-7 flex flex-wrap items-end justify-between gap-3 border-b pb-5; }
+  .ph p { @apply mt-1.5 max-w-2xl text-[13.5px] text-muted-foreground; }
   .ph-r { @apply flex flex-wrap items-center gap-2; }
 
   /* ---------- card ---------- */
@@ -331,12 +342,6 @@
   .draft { @apply my-3 rounded-lg border border-dashed p-3; }
   .draft p { @apply my-2; }
 
-  /* ---------- storefront preview ---------- */
-  .sf-pad { @apply p-4; }
-  .sf-logo { @apply h-9; }
-  .sf-hero { @apply my-3 rounded-xl bg-accent p-4; }
-  .sf-hero img { @apply mb-2 w-full rounded-lg; }
-  .sf-item { @apply rounded-lg border p-2.5; }
   .phone.flat { @apply border-0 bg-transparent; }
   .mt { @apply mt-4; }
 }
@@ -564,6 +569,7 @@
   .side-mini .nav-t { height: 0; margin: 0; overflow: hidden; }
   .side-mini .nav-g + .nav-g { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
   .side-mini .nav-i { justify-content: center; padding: 0; gap: 0; }
+  .side-mini .nav-i.on::before { left: -8px; }
   .side-mini .nav-i span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .side-mini .nav-i svg { width: 18px; height: 18px; }
+  .side-mini .nav-ic { width: 34px; height: 34px; }
 }
