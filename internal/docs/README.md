@@ -31,10 +31,19 @@ Date: 2026-11-10
 24. [RD-09 Finance & analytics](requirements/rd-09-finance-analytics.md) - expenses, ledgers, reporting
 25. [RD-10 UX acceptance](requirements/rd-10-ux-acceptance.md) - responsive UX, states, acceptance
 26. [RD-11 Open decisions](requirements/rd-11-open-decisions.md) - unresolved decisions requiring Product Owner input
+    - [RD-12 Tenant catalog (variants, modifiers, outlet price)](requirements/rd-12-tenant-catalog.md)
+    - [RD-13 Tenant stock (opname, transfer, adjustments, PO)](requirements/rd-13-tenant-stock.md)
+    - [RD-14 Tenant team (roles, PIN, attendance, blind close)](requirements/rd-14-tenant-team.md)
+    - [RD-15 Tenant reports (sales reports suite)](requirements/rd-15-tenant-reports.md)
+    - [RD-16 Tenant settings (tax PBJT/PPN, rounding, payments, receipt)](requirements/rd-16-tenant-settings.md)
+    - [RD-17 Tenant review-driven gaps G1-G12 (recommendation)](requirements/rd-17-tenant-review-gaps.md)
 27. [EARS standard](requirements/acceptance-criteria-ears-standard.md) - five EARS patterns, IDs and test mapping rule
 28. [Market research](research/market.md) - market context
 29. [Competitor research](research/competitor-analysis.md) - competitor landscape
 30. [Sizing research](research/market-sizing.md) - market sizing
+    - [Indonesian POS review mining 2026-11-11](research/2026-11-11-id-pos-review-mining.md) - Play Store ranking, praise/complaints of top ID POS apps
+    - [Global POS review mining 2026-11-11](research/2026-11-11-global-pos-review-mining.md) - G2/Capterra ranking, praise/complaints, table-stakes features
+    - [Tenant gap analysis 2026-11-11](research/2026-11-11-tenant-gap-analysis.md) - review-driven gaps G1-G12 vs prototype, recommended order
 31. [Brand strategy](brand/README.md) - positioning, design intent, voice
 32. [Architecture stack](architecture/stack.md) - proposed stack and module boundaries
 33. [Data model](architecture/data-model.md) - hierarchy, entities, integrity contracts
@@ -53,6 +62,7 @@ Date: 2026-11-10
 46. [ADR-0008 Platform approvals](adr/0008-privileged-platform-approvals.md) - privileged plane and maker/checker
 47. [ADR-0009 API versioning](adr/0009-api-versioning-idempotency.md) - versioned API and replay-safe mutation
 48. [ADR-0010 Courier location & COD](adr/0010-courier-location-cod.md) - foreground courier location and COD separation
+    - [ADR-0011 Recipe ingredient stock & HPP](adr/0011-recipe-ingredient-stock.md) - recipes as ledger movements, menu cost snapshot (proposed, G1)
 49. [Security standard](security/security-standard.md) - security requirements
 50. [Threat model](security/threat-model.md) - trust boundaries, highest-risk threats, release tests
 51. [Security baseline audit 2026-11-03](security/2026-11-03-baseline-audit.md) - dated baseline audit
@@ -67,18 +77,20 @@ Date: 2026-11-10
 60. [MVP acceptance spec 2026-11-03](qa/2026-11-03-mvp-acceptance-spec.md) - P0 suites and test record template
 61. [E2E & security checklist 2026-11-03](qa/2026-11-03-e2e-security-checklist-spec.md) - checklist by area
 62. [Phase 2.3 evidence index](qa/2026-11-03-phase-2-3-evidence-spec.md) - verifiable historical evidence, what it does not prove
-63. [Source PRD v1.4.5](references/MASTER_PRD_SaaS_POS_MultiTenant_Delivery_AI_v1.4.5.md) - full baseline PRD, retained unchanged
-64. [Phase 2.2N super admin QA report](references/PHASE_2_2N_SUPERADMIN_UX_QA_REPORT.md) - scoped UX QA report, platform super admin
-65. [Phase 2.2O dispatcher/courier QA report](references/PHASE_2_2O_DISPATCHER_COURIER_QA_REPORT.md) - scoped UX QA report, delivery operations
-66. [Phase 2.2O prototype](references/posverse_phase_2_2o_delivery_operations.html) - single-file UI prototype, not production code
-67. [Phase 2.3 handoff](handoff/PHASE_2_3_ENGINEERING_HANDOFF_DRAFT.md) - UX acceptance and engineering handoff
-68. [Phase 2.3 regression & sign-off report](handoff/PHASE_2_3_REGRESSION_AND_SIGNOFF_REPORT.md) - route smoke evidence and pending gates
-69. [Screen traceability](handoff/PHASE_2_3_SCREEN_FR_API_DATA_PERMISSION_TRACEABILITY.csv) - Screen to FR to API to Data to Permission to Acceptance to Slice
-70. [Acceptance case inventory](handoff/PHASE_2_3_UX_ACCEPTANCE_CASES.csv) - 109 UX acceptance cases
-71. [12-role journeys](handoff/PHASE_2_3_12_ROLE_E2E_JOURNEYS.csv) - 36 cross-role E2E scenarios
-72. [Blocker register](handoff/PHASE_2_3_BLOCKER_AND_DECISION_REGISTER.csv) - blockers and decisions
-73. [Route regression evidence](handoff/PHASE_2_3_ROUTE_REGRESSION_EVIDENCE.json) - route smoke result data
-74. [EARS to test traceability](handoff/EARS_TEST_TRACEABILITY.csv) - EARS criterion to P23 test ID map, gaps marked NO_TEST_DEFINED
+63. [Orbis v2 prototype QA 2026-11-10](qa/2026-11-10-orbis-v2-prototype-qa-spec.md) - redesign record, test evidence, defects D1-D7, not-verified list
+64. [Source PRD v1.4.5](references/MASTER_PRD_SaaS_POS_MultiTenant_Delivery_AI_v1.4.5.md) - full baseline PRD, retained unchanged
+65. [Phase 2.2N super admin QA report](references/PHASE_2_2N_SUPERADMIN_UX_QA_REPORT.md) - scoped UX QA report, platform super admin
+66. [Phase 2.2O dispatcher/courier QA report](references/PHASE_2_2O_DISPATCHER_COURIER_QA_REPORT.md) - scoped UX QA report, delivery operations
+67. [Phase 2.2O prototype](references/posverse_phase_2_2o_delivery_operations.html) - single-file UI prototype, not production code
+68. [Tenant back-office benchmark 2026-11-10](references/2026-11-10-tenant-backoffice-benchmark.md) - Indonesian + global POS back-office features, gaps, UX patterns
+69. [Phase 2.3 handoff](handoff/PHASE_2_3_ENGINEERING_HANDOFF_DRAFT.md) - UX acceptance and engineering handoff
+70. [Phase 2.3 regression & sign-off report](handoff/PHASE_2_3_REGRESSION_AND_SIGNOFF_REPORT.md) - route smoke evidence and pending gates
+71. [Screen traceability](handoff/PHASE_2_3_SCREEN_FR_API_DATA_PERMISSION_TRACEABILITY.csv) - Screen to FR to API to Data to Permission to Acceptance to Slice
+72. [Acceptance case inventory](handoff/PHASE_2_3_UX_ACCEPTANCE_CASES.csv) - 109 UX acceptance cases
+73. [12-role journeys](handoff/PHASE_2_3_12_ROLE_E2E_JOURNEYS.csv) - 36 cross-role E2E scenarios
+74. [Blocker register](handoff/PHASE_2_3_BLOCKER_AND_DECISION_REGISTER.csv) - blockers and decisions
+75. [Route regression evidence](handoff/PHASE_2_3_ROUTE_REGRESSION_EVIDENCE.json) - route smoke result data
+76. [EARS to test traceability](handoff/EARS_TEST_TRACEABILITY.csv) - EARS criterion to P23 test ID map, gaps marked NO_TEST_DEFINED
 
 ## Canonical Files
 - Product direction: `product/blueprint.md`, `product/scope-principles.md`, `product/objective-brief.md`, latest Product Owner requirements (offline POS is mandatory MVP P0).
